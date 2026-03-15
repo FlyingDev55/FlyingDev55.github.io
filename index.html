@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fotogram</title>
+    <link href="style.css" rel="stylesheet" />
+    <link rel="icon" type="image/x-icon" href="assets/icons/logo.svg" />
+    <script src="scripts.js/templates.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body onload="init()">
+    <header>
+      <div class="content-width">
+        <div class="header-inner">
+          <a href="index.html">
+            <img src="assets/img/headerlogo.svg" />
+          </a>
+          <nav>
+            <ul>
+              <li>
+                <button
+                  class="btn-upload"
+                  onclick="load(favoriteImageUrls, 'favorites')"
+                >
+                  Favorites
+                </button>
+                <button class="btn-upload" onclick="openFileDialog()">
+                  Load images
+                </button>
+              </li>
+            </ul>
+          </nav>
+          <input
+            type="file"
+            id="file-upload"
+            onchange="handleFileUpload(event)"
+            multiple
+            accept="image/*"
+          />
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="content-width">
+        <section class="gallery-section">
+          <h1 id="main-title">Your personal photo album</h1>
+          <div id="gallery-images"></div>
+        </section>
+      </div>
+      <dialog id="image-dialog">
+        <div class="dialog-container">
+          <div class="header-dialog">
+            <h2 id="dialog-title"></h2>
+            <button class="btn-close" onclick="closeImageDialog()">
+              <img src="assets/icons/closeicon.svg" />
+            </button>
+          </div>
+          <section id="dialog-image-section"></section>
+          <div class="footer-dialog">
+            <button class="btn-arrow-left" onclick="previousImage()">
+              <img src="assets/icons/arrowleft.svg" />
+            </button>
+            <div class="image-index">
+              <span id="current-image"></span>
+              <span> / </span>
+              <span id="total-images"></span>
+            </div>
+            <button class="btn-arrow-right" onclick="nextImage()">
+              <img src="assets/icons/arrowright.svg" />
+            </button>
+            <button class="btn-favorite" onclick="addToFavorites()">
+              <svg
+                width="24px"
+                height="24px"
+                viewBox="0 0 15 15"
+                xmlns="http://www.w3.org/2000/svg"
+                id="btn-fav"
+                class="heart icon--red icon--white"
+              >
+                <path
+                  d="M4.03553 1C1.80677 1 0 2.80677 0 5.03553C0 6.10582 0.42517 7.13228 1.18198 7.88909L7.14645 13.8536C7.34171 14.0488 7.65829 14.0488 7.85355 13.8536L13.818 7.88909C14.5748 7.13228 15 6.10582 15 5.03553C15 2.80677 13.1932 1 10.9645 1C9.89418 1 8.86772 1.42517 8.11091 2.18198L7.5 2.79289L6.88909 2.18198C6.13228 1.42517 5.10582 1 4.03553 1Z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+    <footer>
+      <div class="content-width">
+        <div class="footer-logo">
+          <img src="assets/img/footerlogo.svg" />
+          <p>© 2023 Developer Akademie GmbH</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

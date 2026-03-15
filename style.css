@@ -1,0 +1,451 @@
+/*
+
+--- TYPOGRAPHY SYSTEM
+
+      FONT SIZE SYSTEM (px)
+        10 / 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 44 / 52 / 62 / 74 / 86 / 98
+
+--- WHITESPACE
+
+      SPACING SYSTEM (px)
+        2 / 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 / 96 / 128 
+
+*/
+@font-face {
+  font-family: "Figtree";
+  src: url("assets/fonts/Figtree-VariableFont_wght.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --color-button-icon: #fd5b4f;
+  --color-headerfooter-bg: #09212a;
+  --color-main-bg: #06171e;
+  --color-gallery-image-border: #124658;
+  --color-footer-copyright: #99acb3;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: sans-serif;
+  color: white;
+  background-color: var(--color-main-bg);
+}
+
+.content-width {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+header {
+  background-color: var(--color-headerfooter-bg);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 24px;
+  padding-block: 16px;
+}
+
+.header-inner img {
+  width: 216px;
+}
+
+.header-inner ul {
+  list-style: none;
+}
+
+main {
+  background-color: var(--color-main-bg);
+  flex: 1;
+  padding-block: 96px;
+}
+
+#main-title {
+  font-size: 56px;
+  margin-bottom: 64px;
+  font-family: "Figtree", sans-serif;
+  font-weight: 800;
+  text-align: center;
+}
+
+footer {
+  background-color: var(--color-headerfooter-bg);
+  display: flex;
+  align-items: center;
+  padding-block: 16px;
+  border-top-left-radius: 50% 25%;
+  border-top-right-radius: 50% 25%;
+}
+
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-logo img {
+  width: 148px;
+}
+
+.footer-logo p {
+  font-size: 14px;
+  color: var(--color-footer-copyright);
+  font-family: "Figtree", sans-serif;
+}
+
+.gallery-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#gallery-images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 32px 16px;
+  padding-inline: 24px;
+  padding-top: 16px;
+}
+
+/*Width of the whole scrollbar*/
+#gallery-images::-webkit-scrollbar {
+  width: 10px;
+}
+
+/*Background of the shiftable bar*/
+#gallery-images::-webkit-scrollbar-track {
+  background-color: var(--color-headerfooter-bg);
+  border-radius: 10px;
+}
+
+/*The bar itself*/
+#gallery-images::-webkit-scrollbar-thumb {
+  background-color: var(--color-gallery-image-border);
+  border-radius: 10px;
+}
+
+/*When you hover over the bar*/
+#gallery-images::-webkit-scrollbar-thumb:hover {
+  cursor: pointer;
+}
+
+.gallery-images__image {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.btn-upload {
+  padding: 8px 16px;
+  font-family: "Figtree", sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  background-color: #124658;
+  cursor: pointer;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  transition: box-shadow 0.3s ease;
+}
+
+.btn-upload:hover {
+  cursor: pointer;
+  box-shadow: 0 2px 4px 4px rgba(0, 0, 0, 0.2);
+  background-color: hsl(195, 66%, 25%);
+}
+
+.btn-upload:active {
+  background-color: hsl(195, 66%, 19%);
+}
+
+.btn-image {
+  background: none;
+  border: 2px solid var(--color-gallery-image-border);
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btn-image:hover {
+  cursor: pointer;
+  box-shadow:
+    0 4px 8px 16px rgba(0, 0, 0, 0.2),
+    0 6px 20px 16px rgba(0, 0, 0, 0.19);
+
+  transform: translateY(-4px) scale(1.05);
+}
+
+#file-upload {
+  display: none;
+}
+
+#image-dialog {
+  position: relative;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--color-headerfooter-bg);
+  border-radius: 40px;
+  border: none;
+}
+
+.btn-close {
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  display: flex;
+}
+
+.btn-close:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+}
+
+.btn-close:active {
+  background-color: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+}
+
+.header-dialog {
+  display: flex;
+  align-self: stretch;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-family: "Figtree", sans-serif;
+  padding: 24px 24px 4px;
+}
+
+.bigsize-image {
+  width: 600px;
+  height: 400px;
+  object-fit: cover;
+  padding: 16px 24px;
+}
+
+.dialog-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.btn-arrow-left,
+.btn-arrow-right {
+  display: flex;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 50%;
+  background-color: #21272e;
+}
+
+.btn-arrow-left:hover,
+.btn-arrow-right:hover {
+  background-color: hsl(212, 16%, 18%);
+}
+
+.footer-dialog {
+  display: flex;
+  padding-bottom: 16px;
+  align-items: center;
+  justify-content: space-between;
+  width: 200px;
+}
+
+.image-index {
+  color: white;
+  font-family: "Figtree", sans-serif;
+  font-size: 16px;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.btn-favorite {
+  display: flex;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+}
+
+.heart {
+  stroke: red;
+}
+
+.icon--red {
+  fill: red;
+}
+
+.icon--white {
+  fill: transparent;
+}
+
+/************************************ Media Queries ********************************************/
+/**************************************** Tablet ***********************************************/
+/*******************  (min-width: 600px) and (max-width: 1000px) *******************************/
+/************************************ Media Queries ********************************************/
+
+@media (min-width: 602px) and (max-width: 1000px) {
+  .header-inner {
+    padding: 16px;
+  }
+
+  .header-inner img {
+    width: 200px;
+  }
+
+  main {
+    padding-block: 80px;
+  }
+
+  #main-title {
+    font-size: 52px;
+    margin-bottom: 48px;
+  }
+
+  footer {
+    padding-block: 12px;
+  }
+
+  .footer-logo {
+    gap: 12px;
+  }
+
+  .footer-logo img {
+    width: 132px;
+  }
+
+  #gallery-images {
+    max-width: 1200px;
+    max-height: 500px;
+    gap: 32px 16px;
+    padding-inline: 16px;
+    padding-top: 16px;
+  }
+}
+
+/************************************ Media Queries ********************************************/
+/**************************************** Mobile ***********************************************/
+/*********************************** (max-width: 601px) ****************************************/
+/************************************ Media Queries ********************************************/
+
+@media (max-width: 601px) {
+  .header-inner {
+    padding: 12px;
+  }
+
+  .header-inner img {
+    width: 160px;
+  }
+
+  main {
+    padding-block: 64px;
+  }
+
+  #main-title {
+    font-size: 44px;
+    margin-bottom: 40px;
+  }
+
+  footer {
+    padding-block: 12px;
+  }
+
+  .footer-logo {
+    gap: 12px;
+  }
+
+  .footer-logo img {
+    width: 124px;
+  }
+
+  .footer-logo p {
+    font-size: 12px;
+  }
+
+  #gallery-images {
+    padding-inline: 16px;
+  }
+
+  .btn-upload {
+    padding: 4px 8px;
+  }
+
+  .bigsize-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    padding: 16px 24px;
+    position: relative;
+  }
+
+  #image-dialog {
+    width: 100%;
+    max-height: 80dvh;
+  }
+}
+
+/************************************ Media Queries ********************************************/
+/**************************************** Mobile ***********************************************/
+/*********************************** (max-width: 347px) ****************************************/
+/************************************ Media Queries ********************************************/
+
+@media (max-width: 357px) {
+  #gallery-images {
+    gap: 16px 12px;
+    padding-top: 16px;
+  }
+
+  .gallery-images__image {
+    width: 138px;
+    height: 138px;
+  }
+
+  .bigsize-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    padding: 16px 24px;
+  }
+
+  #image-dialog {
+    width: 100%;
+  }
+}
+
+/************************************ Media Queries ********************************************/
+/**************************************** Mobile ***********************************************/
+/*********************************** (max-width: 327px) ****************************************/
+/************************************ Media Queries ********************************************/
+
+@media (max-width: 327px) {
+  .gallery-images__image {
+    width: 134px;
+    height: 134px;
+  }
+}
